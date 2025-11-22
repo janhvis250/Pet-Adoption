@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HappyPaws Hub • Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous"/>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:"Poppins",sans-serif;
+            background:#0f172a;color:#e5e7eb;
+            display:flex;min-height:100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar{
+            width:260px;background:#0b1120;
+            border-right:1px solid rgba(148,163,184,0.3);
+            padding:25px 20px;position:fixed;top:0;bottom:0;
+        }
+        .sidebar h2{
+            color:#38bdf8;text-align:center;margin-bottom:30px;
+        }
+        .sidebar a{
+            display:block;padding:12px 15px;border-radius:10px;
+            color:#e5e7eb;margin-bottom:10px;font-size:.95rem;
+            transition:.25s;
+        }
+        .sidebar a:hover,.active{
+            background:#1e293b;
+            color:#38bdf8;
+        }
+
+        /* MAIN CONTENT */
+        .main{
+            margin-left:260px;padding:30px;width:100%;
+        }
+
+        .top-heading{
+            font-size:1.8rem;font-weight:700;margin-bottom:25px;
+            color:#38bdf8;
+        }
+
+        /* DASH CARDS */
+        .cards{
+            display:grid;grid-template-columns:repeat(3,1fr);gap:25px;
+        }
+        .card{
+            background:#0b1120;padding:25px;border-radius:15px;
+            border:1px solid rgba(148,163,184,0.3);
+            box-shadow:0 8px 25px rgba(0,0,0,0.4);
+        }
+        .card h3{
+            font-size:1.4rem;color:#f9fafb;margin-bottom:8px;
+        }
+        .card p{
+            color:#94a3b8;font-size:1rem;
+        }
+
+        /* TABLE */
+        .section-box{
+            background:#0b1120;padding:25px;border-radius:15px;
+            border:1px solid rgba(148,163,184,0.3);
+            margin-top:35px;
+        }
+        table{
+            width:100%;border-collapse:collapse;margin-top:10px;
+        }
+        table th{
+            text-align:left;padding:12px;background:#1e293b;
+            color:#f1f5f9;font-size:.95rem;
+        }
+        table td{
+            padding:12px;border-bottom:1px solid #334155;
+            font-size:.9rem;color:#cbd5f5;
+        }
+        .btn-small{
+            padding:6px 14px;border-radius:999px;
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            border:none;color:white;font-size:.8rem;cursor:pointer;
+        }
+
+        /* FORM */
+        .admin-form input,.admin-form textarea{
+            width:100%;padding:12px;border-radius:10px;
+            margin-bottom:12px;background:#020617;
+            border:1px solid #334155;color:#e5e7eb;
+        }
+        .admin-form button{
+            padding:12px 18px;border-radius:999px;border:none;
+            background:linear-gradient(135deg,#38bdf8,#818cf8);
+            color:white;font-weight:600;font-size:1rem;cursor:pointer;
+        }
+
+        /* MOBILE */
+        @media(max-width:850px){
+            .cards{grid-template-columns:1fr;}
+            .sidebar{
+                position:relative;width:100%;border:none;
+            }
+            .main{margin-left:0;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Admin Panel</h2>
+
+        <a class="active" href="#">Dashboard</a>
+        <a href="#pets">Pets List</a>
+        <a href="#addpet">Add New Pet</a>
+        <a href="#messages">Messages</a>
+        <a href="index.html">← Back to Website</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="top-heading">Welcome, Admin 👑</div>
+
+        <!-- DASHBOARD STATS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>37</h3>
+                <p>Total Pet Profiles</p>
+            </div>
+
+            <div class="card">
+                <h3>124</h3>
+                <p>Adoption Requests</p>
+            </div>
+
+            <div class="card">
+                <h3>18</h3>
+                <p>Messages Received</p>
+            </div>
+
+        </div>
+
+        <!-- PET LIST -->
+        <div class="section-box" id="pets">
+            <h2>Pets List</h2>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>Bruno</td>
+                    <td>2 yrs</td>
+                    <td>Dog</td>
+                    <td>Available</td>
+                    <td><button class="btn-small">Edit</button></td>
+                </tr>
+
+                <tr>
+                    <td>Misty</td>
+                    <td>1 yr</td>
+                    <td>Cat</td>
+                    <td>Available</td>
+                    <td><button class="btn-small">Edit</button></td>
+                </tr>
+
+                <tr>
+                    <td>Shadow</td>
+                    <td>3 yrs</td>
+                    <td>Dog</td>
+                    <td>Available</td>
+                    <td><button class="btn-small">Edit</button></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ADD NEW PET -->
+        <div class="section-box" id="addpet">
+            <h2>Add New Pet</h2>
+
+            <form class="admin-form">
+                <input type="text" placeholder="Pet Name" required>
+                <input type="number" placeholder="Pet Age" required>
+                <input type="text" placeholder="Type (Dog/Cat)" required>
+                <input type="text" placeholder="Breed (Optional)">
+                <textarea rows="3" placeholder="Description" required></textarea>
+
+                <input type="text" placeholder="Image URL" required>
+
+                <button>Add Pet</button>
+            </form>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="section-box" id="messages">
+            <h2>Messages</h2>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                </tr>
+
+                <tr>
+                    <td>Aaarav</td>
+                    <td>aarav123@gm

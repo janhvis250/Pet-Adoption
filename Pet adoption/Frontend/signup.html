@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HappyPaws Hub • Signup</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:"Poppins",sans-serif;
+            background:#0f172a;
+            color:#e5e7eb;
+            min-height:100vh;
+            display:flex;justify-content:center;align-items:center;
+            padding:20px;
+        }
+
+        .signup-card{
+            background:#0b1120;
+            width:100%;max-width:450px;
+            padding:35px 32px;border-radius:20px;
+            border:1px solid rgba(148,163,184,0.3);
+            box-shadow:0 20px 45px rgba(0,0,0,0.55);
+            animation:fadeIn .5s ease;
+        }
+
+        @keyframes fadeIn {
+            from{opacity:0;transform:translateY(20px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+
+        h2{
+            text-align:center;
+            font-size:2rem;
+            margin-bottom:10px;
+            color:#38bdf8;
+        }
+
+        p{
+            text-align:center;margin-bottom:22px;
+            color:#94a3b8;font-size:.95rem;
+        }
+
+        .input-box{
+            position:relative;margin-bottom:18px;
+        }
+
+        .input-box input{
+            width:100%;padding:14px 15px 14px 42px;
+            background:#020617;color:white;
+            border:1px solid #334155;border-radius:12px;
+            font-size:1rem;outline:none;
+        }
+
+        .input-box i{
+            position:absolute;top:50%;left:14px;
+            transform:translateY(-50%);
+            color:#64748b;font-size:1rem;
+        }
+
+        .btn-signup{
+            width:100%;padding:14px;
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            border:none;border-radius:12px;
+            font-size:1rem;font-weight:600;
+            color:white;cursor:pointer;margin-top:10px;
+            transition:.25s;
+        }
+        .btn-signup:hover{
+            transform:translateY(-2px);
+        }
+
+        .extra-links{
+            text-align:center;margin-top:18px;
+        }
+        .extra-links a{
+            color:#a855f7;font-weight:600;
+        }
+
+        .back-home{
+            display:block;text-align:center;
+            margin-top:18px;color:#38bdf8;
+        }
+
+        /* Mobile */
+        @media(max-width:480px){
+            .signup-card{padding:30px 22px;}
+            h2{font-size:1.8rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-card">
+
+        <h2>Create Account</h2>
+        <p>Join PawNest and start your adoption journey 🐾</p>
+
+        <!-- FULL NAME -->
+        <div class="input-box">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" placeholder="Full Name" required>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-box">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email Address" required>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Create Password" required>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Confirm Password" required>
+        </div>
+
+        <button class="btn-signup">Sign Up</button>
+
+        <div class="extra-links">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>

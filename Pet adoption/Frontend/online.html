@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>HappyPaws Hub • Adopt Your New Best Friend</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (icons) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:"Poppins",sans-serif;
+            background:#0f172a;
+            color:#e5e7eb;
+        }
+        a{text-decoration:none;}
+
+        /* NAVBAR */
+        .navbar{
+            position:fixed;top:0;left:0;width:100%;
+            background:rgba(15,23,42,0.9);
+            backdrop-filter:blur(12px);
+            color:#fff;padding:14px 8%;
+            display:flex;align-items:center;justify-content:space-between;
+            z-index:100;border-bottom:1px solid rgba(148,163,184,0.3);
+        }
+        .navbar .logo{
+            font-size:1.4rem;font-weight:700;color:#a855f7;
+        }
+        .nav-links{
+            list-style:none;display:flex;gap:24px;align-items:center;
+        }
+        .nav-links li a{
+            color:#e5e7eb;font-size:.95rem;font-weight:500;
+            transition:.25s;
+        }
+        .nav-links li a:hover{color:#38bdf8;}
+        .nav-links .btn-nav{
+            padding:6px 14px;border-radius:999px;
+            border:1px solid #38bdf8;
+            font-size:.85rem;
+        }
+
+        /* SECTIONS */
+        section{padding:80px 8%;}
+
+        /* HERO */
+        .hero{
+            min-height:100vh;
+            display:flex;justify-content:center;align-items:center;
+            text-align:center;padding-top:120px;
+            background:
+                radial-gradient(circle at top left,rgba(56,189,248,0.18),transparent 55%),
+                radial-gradient(circle at bottom right,rgba(168,85,247,0.22),transparent 55%);
+        }
+        .hero-card{
+            background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(30,64,175,0.95));
+            padding:70px 35px;border-radius:28px;
+            max-width:780px;width:100%;
+            box-shadow:0 25px 60px rgba(15,23,42,0.9);
+        }
+        .hero-title{
+            font-size:3rem;font-weight:700;margin-bottom:14px;color:#f9fafb;
+        }
+        .hero-subtitle{
+            font-size:1.25rem;margin-bottom:26px;color:#f97316;font-weight:500;
+        }
+        .hero-text{
+            font-size:1.05rem;line-height:1.7;margin-bottom:32px;
+        }
+        .btn-primary{
+            padding:14px 32px;border-radius:999px;
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            color:white;font-weight:600;font-size:1rem;border:none;
+            cursor:pointer;box-shadow:0 15px 35px rgba(34,197,94,0.5);
+            transition:.25s;display:inline-block;
+        }
+        .btn-primary:hover{transform:translateY(-3px);}
+        .btn-ghost{
+            padding:12px 26px;border-radius:999px;
+            border:1px solid #64748b;
+            background:transparent;color:#e5e7eb;
+            font-size:.9rem;margin-left:10px;
+        }
+        .hero-note{margin-top:12px;font-size:.9rem;color:#cbd5f5;}
+
+        /* ABOUT */
+        .about{background:#020617;}
+        .about-container{max-width:900px;margin:auto;}
+        .about h2{font-size:2.1rem;margin-bottom:18px;}
+        .about p{font-size:1.05rem;line-height:1.7;color:#cbd5f5;}
+
+        /* PETS */
+        .pets{background:#020617;}
+        .section-heading{text-align:center;margin-bottom:40px;}
+        .section-heading h2{font-size:2.1rem;}
+        .section-heading p{margin-top:8px;color:#9ca3af;}
+
+        .pet-grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:24px;
+        }
+        .pet-card{
+            background:#0b1120;border-radius:18px;overflow:hidden;
+            box-shadow:0 16px 35px rgba(15,23,42,0.8);
+            border:1px solid rgba(148,163,184,0.3);
+            transition:.25s;
+        }
+        .pet-card:hover{transform:translateY(-6px);}
+        .pet-img{width:100%;height:190px;object-fit:cover;}
+        .pet-body{padding:16px 18px;}
+        .pet-name{font-size:1.1rem;font-weight:600;margin-bottom:4px;}
+        .pet-info{font-size:.9rem;color:#9ca3af;}
+        .pet-tags{margin:8px 0 12px;color:#a5b4fc;font-size:.82rem;}
+        .btn-small{
+            padding:8px 18px;border-radius:999px;
+            background:linear-gradient(135deg,#6366f1,#22c55e);
+            color:white;font-weight:600;font-size:.85rem;
+            display:inline-block;
+        }
+
+        /* CONTACT */
+        .contact{background:#0f172a;}
+        .contact-box{
+            max-width:850px;margin:auto;
+            background:#0b1120;
+            padding:40px;border-radius:20px;
+            border:1px solid rgba(148,163,184,0.3);
+        }
+        .contact h2{text-align:center;margin-bottom:20px;font-size:2rem;}
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;padding:14px;margin:10px 0;
+            border-radius:10px;border:1px solid #334155;
+            background:#020617;color:white;font-size:1rem;
+        }
+        .contact-btn{
+            padding:14px 30px;border-radius:999px;
+            background:linear-gradient(135deg,#38bdf8,#818cf8);
+            border:none;color:white;font-size:1rem;font-weight:600;
+            cursor:pointer;margin-top:10px;
+        }
+
+        /* DONATE SECTION (UPDATED + PREMIUM QR) */
+        .donate{
+            background:#020617;text-align:center;
+        }
+        .donate-box{
+            max-width:900px;margin:auto;
+            background:#0b1120;padding:40px 30px;border-radius:22px;
+            border:1px solid rgba(148,163,184,0.3);
+        }
+        .donate h2{
+            font-size:2rem;margin-bottom:10px;
+        }
+        .donate p{
+            font-size:1.02rem;color:#cbd5f5;margin-bottom:22px;
+        }
+
+        .donate-box-inner{
+            display:flex;
+            gap:24px;
+            margin-top:10px;
+            text-align:left;
+            flex-wrap:wrap;
+        }
+        .donate-left, .donate-right{
+            flex:1 1 260px;
+        }
+        .donate-left h3{
+            font-size:1.2rem;margin-bottom:8px;color:#e5e7eb;
+        }
+        .donate-text{
+            font-size:.95rem;color:#9ca3af;margin-bottom:14px;
+        }
+        .payment-note{
+            font-size:.9rem;color:#a5b4fc;
+            background:rgba(37,99,235,0.15);
+            border-radius:10px;
+            padding:10px 12px;
+        }
+
+        .upi-box{
+            background:#020617;
+            border-radius:14px;
+            padding:14px 14px 16px;
+            border:1px solid #334155;
+            margin-bottom:12px;
+            text-align:center;
+        }
+        .upi-box h4{
+            margin-bottom:8px;color:#38bdf8;
+            font-size:1rem;
+        }
+        .upi-id{
+            font-size:.95rem;margin-bottom:8px;
+        }
+        .upi-id span{
+            font-weight:600;color:#f97316;
+        }
+        .donate-btn-small{
+            padding:8px 18px;border-radius:999px;
+            border:none;cursor:pointer;
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            color:white;font-size:.85rem;font-weight:600;
+        }
+
+        /* PREMIUM QR DESIGN */
+        .qr-box{
+            background:#020617;
+            border-radius:16px;
+            padding:16px 16px 18px;
+            border:1px solid #334155;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+            margin-top:4px;
+        }
+        .premium-qr::before{
+            content:"";
+            position:absolute;
+            inset:-1px;
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            opacity:0.25;
+            z-index:-1;
+        }
+        .qr-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:6px;
+        }
+        .qr-header h4{
+            margin:0;
+            color:#38bdf8;
+            font-size:1rem;
+        }
+        .qr-badge{
+            font-size:.7rem;
+            padding:4px 8px;
+            border-radius:999px;
+            background:rgba(34,197,94,0.12);
+            color:#4ade80;
+            border:1px solid rgba(34,197,94,0.4);
+        }
+        .qr-circle{
+            margin:10px auto 8px;
+            width:170px;
+            height:170px;
+            border-radius:50%;
+            background:radial-gradient(circle at 30% 20%,#22d3ee,transparent 60%),
+                       radial-gradient(circle at 70% 80%,#22c55e,transparent 60%);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:12px;
+            box-shadow:0 0 25px rgba(34,197,94,0.35);
+            animation:pulse 2.5s infinite ease-in-out;
+        }
+        .qr-circle img{
+            width:100%;
+            height:100%;
+            object-fit:contain;
+            border-radius:12px;
+            background:white;
+        }
+        .qr-upi-name{
+            font-size:.9rem;
+            color:#e5e7eb;
+            margin-top:6px;
+        }
+        .qr-upi-name span{
+            font-weight:600;
+            color:#fde68a;
+        }
+        .qr-note{
+            font-size:.78rem;
+            color:#9ca3af;
+            margin-top:6px;
+        }
+        .download-qr-btn{
+            display:inline-block;
+            margin-top:10px;
+            padding:8px 18px;
+            border-radius:999px;
+            font-size:.82rem;
+            font-weight:600;
+            border:none;
+            background:linear-gradient(135deg,#6366f1,#22c55e);
+            color:white;
+        }
+        @keyframes pulse{
+            0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(34,197,94,0.28);}
+            50%    {transform:scale(1.03);box-shadow:0 0 30px rgba(56,189,248,0.45);}
+        }
+
+        .donate-btn{
+            padding:14px 40px;border-radius:999px;
+            background:linear-gradient(135deg,#f59e0b,#ef4444);
+            color:white;font-weight:600;font-size:1rem;cursor:pointer;
+            display:inline-block;margin-top:18px;
+        }
+
+        /* DONATION POPUP */
+        .donation-modal{
+            position:fixed;
+            inset:0;
+            background:rgba(15,23,42,0.8);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index:200;
+        }
+        .donation-modal-content{
+            background:#0b1120;
+            border-radius:18px;
+            padding:24px 22px;
+            max-width:420px;
+            width:90%;
+            border:1px solid rgba(148,163,184,0.5);
+            box-shadow:0 20px 45px rgba(0,0,0,0.7);
+            text-align:center;
+            position:relative;
+        }
+        .donation-modal-content h3{
+            font-size:1.4rem;
+            margin-bottom:10px;
+            color:#38bdf8;
+        }
+        .donation-modal-content p{
+            font-size:.95rem;
+            color:#cbd5f5;
+            margin-bottom:18px;
+        }
+        .close-modal{
+            position:absolute;
+            top:10px;
+            right:16px;
+            font-size:22px;
+            cursor:pointer;
+            color:#94a3b8;
+        }
+        .close-modal:hover{
+            color:#e5e7eb;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0b1120;
+            padding: 50px 8% 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 60px;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .footer-about h3 {
+            color: #a855f7;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .footer-about p {
+            color: #cbd5f5;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        .footer-links h4,
+        .footer-social h4 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        .footer-links a {
+            display: block;
+            color: #cbd5f5;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            color: #a855f7;
+            transform: translateX(5px);
+        }
+        .social-icons-footer a i {
+            font-size: 26px;
+            margin-right: 10px;
+            color: #38bdf8;
+            transition: 0.3s;
+        }
+        .social-icons-footer a i:hover {
+            color: #a855f7;
+            transform: translateY(-3px) scale(1.15);
+        }
+        .footer-bottom {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 25px;
+            padding-top: 15px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px){
+            .pet-grid{grid-template-columns:repeat(2,1fr);}
+        }
+        @media(max-width:768px){
+            .pet-grid{grid-template-columns:1fr;}
+            .hero-title{font-size:2.2rem;}
+            .hero-card{padding:50px 20px;}
+            .footer-container{text-align:center;flex-direction:column;}
+            .nav-links{gap:14px;font-size:.85rem;}
+            .donate-box-inner{
+                flex-direction:column;
+                text-align:center;
+            }
+            .donate-left, .donate-right{
+                text-align:center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">HappyPaws Hub</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#pets">Pets</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="login.html" class="btn-nav">Login</a></li>
+            <li><a href="signup.html" class="btn-nav">Sign Up</a></li>
+            <li><a href="admin-dashboard.html" class="btn-nav">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-card">
+            <h1 class="hero-title">Find Your New Best Friend</h1>
+            <p class="hero-subtitle">Adopt a pet today and change a life forever.</p>
+            <p class="hero-text">
+                HappyPaws Hub helps abandoned pets find a loving forever home with kind families.
+                Trust, safety and joy — all in one place.
+            </p>
+
+            <a href="#pets" class="btn-primary">Browse Pets</a>
+            <a href="login.html" class="btn-ghost">Login</a>
+
+            <div class="hero-note">Every adoption brings hope 🐾</div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <h2>About HappyPaws Hub</h2>
+            <p>
+               HappyPaws Hub is a trusted online pet adoption platform connecting families with rescued animals.
+                We work with verified shelters to make adoption safe, transparent and full of happiness.
+            </p>
+        </div>
+    </section>
+
+    <!-- PETS -->
+    <section class="pets" id="pets">
+        <div class="section-heading">
+            <h2>Meet Our Lovely Pets</h2>
+            <p>Click on a pet to see full details and adopt.</p>
+        </div>
+
+        <div class="pet-grid">
+            <!-- BRUNO -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/5731860/pexels-photo-5731860.jpeg" alt="Bruno">
+                <div class="pet-body">
+                    <div class="pet-name">Bruno</div>
+                    <div class="pet-info">2 years • Dog</div>
+                    <div class="pet-tags">Friendly · Vaccinated</div>
+                    <a href="pet-bruno.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+
+            <!-- MISTY -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg" alt="Misty">
+                <div class="pet-body">
+                    <div class="pet-name">Misty</div>
+                    <div class="pet-info">1 year • Cat</div>
+                    <div class="pet-tags">Calm · Indoor</div>
+                    <a href="pet-misty.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+
+            <!-- SHADOW -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/1464518/pexels-photo-1464518.jpeg" alt="Shadow">
+                <div class="pet-body">
+                    <div class="pet-name">Shadow</div>
+                    <div class="pet-info">3 years • Dog</div>
+                    <div class="pet-tags">Energetic · Loyal</div>
+                    <a href="pet-shadow.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+
+            <!-- SNOWY -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/4587995/pexels-photo-4587995.jpeg" alt="Snowy">
+                <div class="pet-body">
+                    <div class="pet-name">Snowy</div>
+                    <div class="pet-info">8 months • Rabbit</div>
+                    <div class="pet-tags">Gentle · Low maintenance</div>
+                    <a href="pet-snowy.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+
+            <!-- MAX -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/20787/pexels-photo.jpg" alt="Max">
+                <div class="pet-body">
+                    <div class="pet-name">Max</div>
+                    <div class="pet-info">6 months • Puppy</div>
+                    <div class="pet-tags">Playful · Curious</div>
+                    <a href="pet-max.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+
+            <!-- LUNA -->
+            <div class="pet-card">
+                <img class="pet-img" src="https://images.pexels.com/photos/979503/pexels-photo-979503.jpeg" alt="Luna">
+                <div class="pet-body">
+                    <div class="pet-name">Luna</div>
+                    <div class="pet-info">2 years • Cat</div>
+                    <div class="pet-tags">Affectionate · Quiet</div>
+                    <a href="pet-luna.html" class="btn-small">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="contact-box">
+            <h2>Contact Us</h2>
+
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="4" placeholder="Your Message" required></textarea>
+                <button class="contact-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- DONATE -->
+    <section class="donate" id="donate">
+        <div class="donate-box">
+            <h2>Support Our Mission</h2>
+            <p>Your small donation helps feed, rescue and care for homeless animals.</p>
+
+            <div class="donate-box-inner">
+                <!-- LEFT SIDE TEXT -->
+                <div class="donate-left">
+                    <h3>Choose a way to donate</h3>
+                    <p class="donate-text">
+                        You can donate using UPI, QR code or Net Banking.  
+                        Every rupee you send helps us rescue, treat and care for animals in need.
+                    </p>
+
+                    <div class="payment-note">
+                        ✅ Safe & Direct Support<br>
+                        ✅ Used for food, medicine & shelter<br>
+                        ✅ Transparent usage
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE PAYMENT INFO -->
+                <div class="donate-right">
+                    <div class="upi-box">
+                        <h4>Donate via UPI</h4>
+                        <div class="upi-id">UPI ID: <span>janhvisingh2005@okaxis</span></div>
+                        <button id="copyUpiBtn" class="donate-btn-small">Copy UPI ID</button>
+                    </div>
+
+                    <!-- PREMIUM QR BOX -->
+                    <div class="qr-box premium-qr">
+                        <div class="qr-header">
+                            <span class="qr-badge">Secure UPI</span>
+                            <h4>Scan & Pay</h4>
+                        </div>
+
+                        <div class="qr-circle">
+                            <!-- apna QR yahan rakho: images/myQR.png -->
+                            <img src="qr_code.jpg" alt="UPI QR Code">
+                        </div>
+
+                        <div class="qr-upi-name">
+                            Name: <span>PawNest Foundation</span>
+                        </div>
+
+                        <div class="qr-note">
+                            Open any UPI app (PhonePe, GPay, Paytm) and scan this code
+                            to support rescued animals.
+                        </div>
+
+                        <a href="qr_code.jpg" download="Adoption_QR.jpg" class="download-qr-btn">
+                            Download QR
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN DONATE BUTTON (POPUP) -->
+            <a href="#" id="donateNowBtn" class="donate-btn">Donate Now 💖</a>
+        </div>
+    </section>
+
+    <!-- DONATION SUCCESS POPUP -->
+    <div id="donationModal" class="donation-modal">
+        <div class="donation-modal-content">
+            <span id="closeDonationModal" class="close-modal">&times;</span>
+            <h3>Thank You for Your Support! 🐾</h3>
+            <p>
+                Your donation helps us rescue, feed and care for homeless animals.  
+                Our team is truly grateful for your kindness. 💖
+            </p>
+            <button id="closeDonationBtn" class="donate-btn-small">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h3>HappyPaws Hub</h3>
+                <p>Your trusted platform for adopting loving pets and giving them a forever home.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#pets">Pets</a>
+                <a href="#contact">Contact</a>
+                <a href="#donate">Donate</a>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons-footer">
+                    <a href="https://www.instagram.com/janhviii_2206?igsh=MWJwbXBtNHlxN2Fzbw==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/janhvis250" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="+91 - 9219435121" target="_blank"><i class="fab fa-phone"></i></a>
+                    <a href="https://www.linkedin.com/in/janhvi-singh-0a87072b6/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:jannu.sin1606@gmail.com"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 HappyPaws Hub • Made with ❤️ for animals
+        </div>
+    </footer>
+
+    <!-- JS: Copy UPI + Donation Popup -->
+    <script>
+        // COPY UPI BUTTON
+        const copyBtn = document.getElementById("copyUpiBtn");
+        if (copyBtn) {
+            copyBtn.addEventListener("click", function () {
+                const upiID = "janhvisingh2005@okaxis"; // yahan apna real UPI ID change kar sakti ho
+
+                navigator.clipboard.writeText(upiID)
+                    .then(() => {
+                        alert("UPI ID Copied: " + upiID);
+                    })
+                    .catch(() => {
+                        alert("Copy failed, please try again.");
+                    });
+            });
+        }
+
+        // DONATION SUCCESS POPUP
+        const donateBtn = document.getElementById("donateNowBtn");
+        const modal = document.getElementById("donationModal");
+        const closeX = document.getElementById("closeDonationModal");
+        const closeBtn = document.getElementById("closeDonationBtn");
+
+        if (donateBtn && modal) {
+            donateBtn.addEventListener("click", function (e) {
+                e.preventDefault();
+                modal.style.display = "flex";
+            });
+        }
+
+        if (closeX && modal) {
+            closeX.addEventListener("click", function () {
+                modal.style.display = "none";
+            });
+        }
+
+        if (closeBtn && modal) {
+            closeBtn.addEventListener("click", function () {
+                modal.style.display = "none";
+            });
+        }
+
+        window.addEventListener("click", function (e) {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
