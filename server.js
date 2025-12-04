@@ -1,4 +1,8 @@
-// server.js (FULL - replace previous)
+// server.js (Vercel-compatible)
+// - Exports the Express app instead of calling app.listen()
+// - Uses file-based db.json for local dev, in-memory DB for production (serverless)
+// - Reads SECRET from process.env.SECRET (set this in Vercel env vars)
+
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
@@ -7,9 +11,13 @@ const path = require('path');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const SECRET = "replace_this_with_any_secret"; // for dev, change later
+require('dotenv').config();
+
+const SECRET = process.env.SECRET || 'replace_this_with_any_secret';
 const app = express();
-const PORT = 5000;
+
+// Local dev port (used only when running locally with `node server.js`)
+const PORT = process.env.PORT || 5000;
 
 function uuidv4() {
   return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10);
@@ -17,17 +25,49 @@ function uuidv4() {
 
 app.use(cors());
 app.use(bodyParser.json());
+
+// Serve frontend static files when present (useful for local dev).
+// On Vercel you typically serve static from the frontend deployment; this line won't hurt.
 app.use(express.static(path.join(__dirname, 'Frontend')));
 
+// DB handling
 const dbPath = path.join(__dirname, 'db.json');
 
+// In-memory fallback store for serverless production (ephemeral)
+let memoryDB = null;
+
 function loadDB() {
+  // If running in production (Vercel), use in-memory DB — files may not persist.
+  if (process.env.NODE_ENV === 'production') {
+    if (!memoryDB) {
+      memoryDB = { pets: [], adoptions: [], donations: [], users: [] };
+      console.warn('⚠️ Using in-memory DB (production). Data will NOT persist between cold starts.');
+    }
+    return memoryDB;
+  }
+
+  // LOCAL: try to read/write db.json (good for dev)
   if (!fs.existsSync(dbPath)) {
     fs.writeFileSync(dbPath, JSON.stringify({ pets: [], adoptions: [], donations: [], users: [] }, null, 2));
   }
-  return JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+  try {
+    return JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+  } catch (e) {
+    console.error('Failed to read db.json, reinitializing.', e);
+    const init = { pets: [], adoptions: [], donations: [], users: [] };
+    fs.writeFileSync(dbPath, JSON.stringify(init, null, 2));
+    return init;
+  }
 }
-function saveDB(dat){ fs.writeFileSync(dbPath, JSON.stringify(dat, null, 2)); }
+
+function saveDB(dat) {
+  if (process.env.NODE_ENV === 'production') {
+    // In serverless we keep it in memory only
+    memoryDB = dat;
+    return;
+  }
+  fs.writeFileSync(dbPath, JSON.stringify(dat, null, 2));
+}
 
 // --- PUBLIC API ---
 // GET all pets
@@ -130,7 +170,15 @@ app.delete('/api/admin/pets/:id', authMiddleware, (req, res) => {
   saveDB(db); res.json({ success: true });
 });
 
-// start
-app.listen(PORT, () => {
-  console.log(`🔥 Server running on port ${PORT}`);
-});
+// Export the app (Vercel / serverless). Do NOT call app.listen() here.
+module.exports = app;
+
+// If running locally (node server.js), start the server:
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🔥 Server running on port ${PORT} (local mode)`);
+    if (process.env.NODE_ENV === 'production') {
+      console.warn('⚠️ Running in production mode locally. On Vercel use serverless behavior.');
+    }
+  });
+}
