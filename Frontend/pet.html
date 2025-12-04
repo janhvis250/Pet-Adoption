@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HappyPaws Hub • Misty Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"Poppins",sans-serif;background:#020617;color:#e5e7eb;}
+
+        /* NAVBAR */
+        .navbar{
+            position:fixed;top:0;left:0;width:100%;
+            background:rgba(15,23,42,0.9);backdrop-filter:blur(12px);
+            color:#fff;padding:14px 8%;
+            display:flex;justify-content:space-between;align-items:center;
+            border-bottom:1px solid rgba(148,163,184,0.3);z-index:100;
+        }
+        .logo{font-size:1.4rem;font-weight:700;color:#a855f7;}
+        .nav-links{display:flex;gap:26px;list-style:none;}
+        .nav-links li a{color:#e5e7eb;transition:.25s;}
+        .nav-links li a:hover{color:#38bdf8;}
+
+        main{padding:100px 8% 50px;}
+
+        .breadcrumb{color:#94a3b8;margin-bottom:20px;}
+        .breadcrumb a{color:#38bdf8;}
+
+        .pet-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:35px;}
+
+        .pet-photo-card{
+            background:#0b1120;padding:20px;border-radius:16px;
+            border:1px solid rgba(148,163,184,0.3);
+        }
+        .pet-main-img{
+            width:100%;height:320px;object-fit:cover;
+            border-radius:14px;
+        }
+
+        .pet-details{
+            background:#0b1120;padding:24px;border-radius:16px;
+            border:1px solid rgba(148,163,184,0.3);
+        }
+        .pet-name{font-size:2rem;font-weight:700;margin-bottom:8px;}
+        .pet-meta{display:flex;gap:12px;margin:10px 0;flex-wrap:wrap;}
+        .meta-pill{
+            border:1px solid #334155;
+            padding:6px 12px;border-radius:999px;font-size:.9rem;
+        }
+        .pet-desc{margin:10px 0;color:#cbd5f5;}
+
+        .btn-primary{
+            background:linear-gradient(135deg,#22c55e,#22d3ee);
+            border:none;color:#fff;font-weight:600;
+            padding:12px 30px;border-radius:999px;
+            margin-top:15px;
+        }
+
+        /* ADOPTION FORM */
+        .adopt-section{
+            margin-top:35px;background:#0b1120;padding:25px;
+            border-radius:16px;border:1px solid rgba(148,163,184,0.3);
+        }
+
+        .adopt-form input, .adopt-form textarea, .adopt-form select{
+            width:100%;padding:12px;margin:8px 0;border-radius:10px;
+            background:#020617;border:1px solid #334155;color:white;
+        }
+
+        .footer{margin-top:40px;text-align:center;color:#94a3b8;}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">HappyPaws Hub</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html#pets">Pets</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <div class="breadcrumb">
+            <a href="index.html#pets">← Back to Pets</a> / Misty
+        </div>
+
+        <div class="pet-wrapper">
+
+            <!-- LEFT IMAGE -->
+            <div class="pet-photo-card">
+                <img src="https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg"
+                    class="pet-main-img">
+            </div>
+
+            <!-- RIGHT DETAILS -->
+            <div class="pet-details">
+                <div class="pet-name">Misty</div>
+
+                <div class="pet-meta">
+                    <div class="meta-pill">1 year • Female</div>
+                    <div class="meta-pill">Cat • Indoor</div>
+                    <div class="meta-pill">Calm & Friendly</div>
+                </div>
+
+                <p class="pet-desc">
+                    Misty is a soft, gentle kitten who loves cozy corners and human affection.
+                    She is perfect for quiet homes and people looking for a calm companion.
+                </p>
+
+                <button onclick="location.href='#apply'" class="btn-primary">
+                    Apply to Adopt
+                </button>
+            </div>
+
+        </div>
+
+        <div id="apply" class="adopt-section">
+            <h2>Adoption Form</h2>
+            <p>We will contact you after reviewing your application.</p>
+
+            <form class="adopt-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="text" placeholder="Phone Number" required>
+
+                <select required>
+                    <option value="">Any other pets?</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>No</option>
+                </select>
+
+                <textarea rows="4" placeholder="Why do you want to adopt Misty?" required></textarea>
+
+                <button class="btn-primary">Submit</button>
+            </form>
+        </div>
+
+        <div class="footer">
+            © 2025 Janhvi Singh Made with ❤️
+        </div>
+
+    </main>
+
+</body>
+</html>

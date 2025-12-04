@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HappyPaws Hub • Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:"Poppins",sans-serif;
+            background:#0f172a;
+            color:#e5e7eb;
+            min-height:100vh;
+            display:flex;justify-content:center;align-items:center;
+            padding:20px;
+        }
+
+        .login-card{
+            background:#0b1120;
+            width:100%;max-width:420px;
+            padding:35px 30px;border-radius:20px;
+            border:1px solid rgba(148,163,184,0.3);
+            box-shadow:0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        h2{
+            text-align:center;
+            font-size:1.9rem;
+            margin-bottom:8px;
+            color:#38bdf8;
+        }
+
+        p{
+            text-align:center;margin-bottom:22px;
+            color:#94a3b8;
+        }
+
+        .input-box{
+            position:relative;margin-bottom:16px;
+        }
+
+        .input-box input{
+            width:100%;padding:14px 15px 14px 42px;
+            background:#020617;color:white;
+            border:1px solid #334155;border-radius:12px;
+            font-size:1rem;
+        }
+
+        .input-box i{
+            position:absolute;top:50%;left:14px;
+            transform:translateY(-50%);
+            color:#64748b;font-size:1rem;
+        }
+
+        .options-row{
+            display:flex;justify-content:space-between;
+            align-items:center;font-size:.85rem;
+            color:#94a3b8;margin:6px 0 14px;
+        }
+        .options-row a{
+            color:#38bdf8;
+        }
+
+        .btn-login{
+            width:100%;padding:14px;
+            background:linear-gradient(135deg,#38bdf8,#818cf8);
+            border:none;border-radius:12px;
+            font-size:1rem;font-weight:600;
+            color:white;cursor:pointer;
+        }
+
+        .extra-links{
+            text-align:center;margin-top:18px;font-size:.9rem;
+        }
+        .extra-links a{
+            color:#a855f7;font-weight:600;
+        }
+
+        .back-home{
+            display:block;text-align:center;
+            margin-top:18px;color:#38bdf8;
+        }
+
+        @media(max-width:480px){
+            .login-card{padding:28px 20px;}
+            h2{font-size:1.7rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+
+        <h2>Welcome Back</h2>
+        <p>Login to continue your PawNest journey 🐾</p>
+
+        <form>
+            <div class="input-box">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+
+            <div class="options-row">
+                <label>
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#">Forgot password?</a>
+            </div>
+
+            <button class="btn-login" type="submit">Login</button>
+        </form>
+
+        <div class="extra-links">
+            New here? <a href="signup.html">Create an Account</a>
+        </div>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+    </div>
+
+</body>
+</html>
